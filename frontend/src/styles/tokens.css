@@ -1,0 +1,36 @@
+:root {
+  /* Core Brand Palette */
+  --color-primary: #173D32;       /* Deep Forest Green */
+  --color-primary-dark: #0F2B23;
+  --color-primary-light: #225345;
+  --color-secondary: #657C50;     /* Olive Green */
+  --color-bg: #F8F6EF;            /* Warm Ivory */
+  --color-bg-alt: #F1EDE2;        /* Deeper Ivory Tint */
+  --color-accent: #C5A46D;        /* Muted Gold */
+  --color-accent-dark: #A88750;
+  --color-text: #252B27;          /* Dark Charcoal */
+  --color-text-muted: #5A625D;
+  --color-white: #FFFFFF;
+  --color-border: #E2DDD0;
+  --color-border-dark: rgba(23, 61, 50, 0.16);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --nav-height: 82px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 20px rgba(23, 61, 50, 0.06);
+  --shadow-card: 0 12px 32px rgba(23, 61, 50, 0.08);
+  --shadow-elevated: 0 20px 48px rgba(15, 43, 35, 0.16);
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
