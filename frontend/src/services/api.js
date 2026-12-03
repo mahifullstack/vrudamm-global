@@ -1,4 +1,7 @@
-const API_BASE = '/api';
+const RAW_API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://vrudamm-global-zkbq.vercel.app' : '');
+const API_BASE = `${RAW_API_URL.replace(/\/+$/, '')}/api`;
 
 async function request(path, options = {}) {
   const token = localStorage.getItem('vrudamm_admin_token');

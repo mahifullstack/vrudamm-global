@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://vrudamm-global-zkbq.vercel.app/api/$1"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://vrudamm-global-zkbq.vercel.app/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://vrudamm-global-zkbq.vercel.app/robots.txt"
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "https://vrudamm-global-zkbq.vercel.app/llms.txt"
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "https://vrudamm-global-zkbq.vercel.app/llms-full.txt"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

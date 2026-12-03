@@ -14,7 +14,23 @@ import adminRoutes from './routes/adminRoutes.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
-const SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const DEFAULT_FRONTEND_URL = 'https://vrudamm-global.vercel.app';
+const SITE_URL = (
+  process.env.SITE_URL ||
+  (process.env.VERCEL || process.env.NODE_ENV === 'production'
+    ? DEFAULT_FRONTEND_URL
+    : `http://localhost:${PORT}`)
+).replace(/\/+$/, '');
+
+const allowedOrigins = new Set(
+  [
+    DEFAULT_FRONTEND_URL,
+    'http://localhost:5173',
+    ...(process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',') : []),
+  ]
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
 
 app.use(
   helmet({
@@ -23,11 +39,42 @@ app.use(
 );
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',') : '*',
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.has(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
 app.use(express.json({ limit: '2mb' }));
+
+let initPromise = null;
+function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      const seedRes = await seedIfEmpty();
+      console.log('[Init]', seedRes.message);
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await ensureInitialized();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -199,13 +246,17 @@ app.use((err, req, res, next) => {
   });
 });
 
-async function start() {
-  await connectDB();
-  const seedRes = await seedIfEmpty();
-  console.log('[Init]', seedRes.message);
-  app.listen(PORT, () => {
-    console.log(`[Server] Vrudamm Global backend running on http://localhost:${PORT}`);
-  });
+if (!process.env.VERCEL) {
+  ensureInitialized()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`[Server] Vrudamm Global backend running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('[Init Error]', err);
+      process.exit(1);
+    });
 }
 
-start();
+export default app;
