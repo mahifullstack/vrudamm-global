@@ -7,12 +7,16 @@ import SeoHead from '../components/SeoHead';
 export function InsightsListPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     api
       .getBlogs()
       .then((res) => setPosts(res.data || []))
-      .catch(() => setPosts([]))
+      .catch((err) => {
+        setError(err.message || 'Unable to load articles.');
+        setPosts([]);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -41,6 +45,11 @@ export function InsightsListPage() {
         <div className="container">
           {loading ? (
             <p>Loading articles...</p>
+          ) : error ? (
+            <div className="feature-card" style={{ textAlign: 'center' }}>
+              <h3>Unable to load articles</h3>
+              <p style={{ marginTop: 8 }}>{error}</p>
+            </div>
           ) : (
             <div className="grid-3">
               {posts.map((post) => (
@@ -82,13 +91,18 @@ export function InsightDetailPage() {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     setLoading(true);
+    setError('');
     api
       .getBlogBySlug(slug)
       .then((res) => setPost(res.data))
-      .catch(() => setPost(null))
+      .catch((err) => {
+        setError(err.message || 'Article not found.');
+        setPost(null);
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -100,84 +114,85 @@ export function InsightDetailPage() {
     );
   }
 
-  if (!post) {
+    if (error || !post) {
+      return (
+        <section className="section" style={{ paddingTop: 140 }}>
+          <div className="container">
+            <h1>{error && !error.toLowerCase().includes('not found') ? 'Unable to Load Article' : 'Article Not Found'}</h1>
+            {error && <p style={{ marginTop: 12 }}>{error}</p>}
+            <Link to="/insights" className="btn btn-primary" style={{ marginTop: 16 }}>
+              Back to Insights
+            </Link>
+          </div>
+        </section>
+      );
+    }
+
+    const articleSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: post.title,
+      description: post.excerpt,
+      author: { '@type': 'Organization', name: 'Vrudamm Global' },
+    };
+
     return (
-      <section className="section" style={{ paddingTop: 140 }}>
-        <div className="container">
-          <h1>Article Not Found</h1>
-          <Link to="/insights" className="btn btn-primary" style={{ marginTop: 16 }}>
-            Back to Insights
-          </Link>
-        </div>
-      </section>
+      <>
+        <SeoHead
+          title={`${post.title} | Vrudamm Global`}
+          description={post.excerpt}
+          canonicalPath={`/insights/${post.slug}`}
+          ogImage={post.image || '/images/hero-spices.jpg'}
+          schemaData={articleSchema}
+        />
+
+        <section className="page-hero">
+          <div className="container page-hero-inner">
+            <div className="breadcrumbs">
+              <Link to="/">Home</Link> <span>/</span>
+              <Link to="/insights">Insights</Link> <span>/</span>
+              <span>{post.category}</span>
+            </div>
+            <h1>{post.title}</h1>
+            <p>{post.author} · {post.readTime}</p>
+          </div>
+        </section>
+
+        <section className="section section-ivory">
+          <div className="container" style={{ maxWidth: 820 }}>
+            <img
+              src={post.image || '/images/hero-spices.jpg'}
+              alt={post.title}
+              style={{
+                width: '100%',
+                aspectRatio: '16 / 9',
+                objectFit: 'cover',
+                borderRadius: 10,
+                marginBottom: 32,
+                border: '1px solid var(--color-border)',
+              }}
+            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, fontSize: '1.04rem' }}>
+              {String(post.content || '')
+                .split('\n\n')
+                .map((para, idx) => (
+                  <p key={idx} style={{ color: 'var(--color-text)' }}>
+                    {para}
+                  </p>
+                ))}
+            </div>
+
+            <div style={{ marginTop: 40, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14 }}>
+              <Link to="/insights" className="btn btn-outline">
+                <ArrowLeft size={16} /> All Articles
+              </Link>
+              <Link to="/contact" className="btn btn-primary">
+                Request a Product Quote <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </>
     );
   }
-
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.excerpt,
-    author: { '@type': 'Organization', name: 'Vrudamm Global' },
-  };
-
-  return (
-    <>
-      <SeoHead
-        title={`${post.title} | Vrudamm Global`}
-        description={post.excerpt}
-        canonicalPath={`/insights/${post.slug}`}
-        ogImage={post.image || '/images/hero-spices.jpg'}
-        schemaData={articleSchema}
-      />
-
-      <section className="page-hero">
-        <div className="container page-hero-inner">
-          <div className="breadcrumbs">
-            <Link to="/">Home</Link> <span>/</span>
-            <Link to="/insights">Insights</Link> <span>/</span>
-            <span>{post.category}</span>
-          </div>
-          <h1>{post.title}</h1>
-          <p>{post.author} · {post.readTime}</p>
-        </div>
-      </section>
-
-      <section className="section section-ivory">
-        <div className="container" style={{ maxWidth: 820 }}>
-          <img
-            src={post.image || '/images/hero-spices.jpg'}
-            alt={post.title}
-            style={{
-              width: '100%',
-              aspectRatio: '16 / 9',
-              objectFit: 'cover',
-              borderRadius: 10,
-              marginBottom: 32,
-              border: '1px solid var(--color-border)',
-            }}
-          />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, fontSize: '1.04rem' }}>
-            {String(post.content || '')
-              .split('\n\n')
-              .map((para, idx) => (
-                <p key={idx} style={{ color: 'var(--color-text)' }}>
-                  {para}
-                </p>
-              ))}
-          </div>
-
-          <div style={{ marginTop: 40, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 14 }}>
-            <Link to="/insights" className="btn btn-outline">
-              <ArrowLeft size={16} /> All Articles
-            </Link>
-            <Link to="/contact" className="btn btn-primary">
-              Request a Product Quote <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
 

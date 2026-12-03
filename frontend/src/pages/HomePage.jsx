@@ -40,12 +40,16 @@ const INDUSTRIES = [
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
+  const [productsError, setProductsError] = useState('');
   const [faqs, setFaqs] = useState([]);
   const [pageData, setPageData] = useState(null);
 
   useEffect(() => {
     Promise.all([
-      api.getProducts({ featured: 'true' }).catch(() => ({ data: [] })),
+      api.getProducts({ featured: 'true' }).catch((err) => {
+        setProductsError(err.message || 'Unable to load products.');
+        return { data: [] };
+      }),
       api.getFaqs().catch(() => ({ data: [] })),
       api.getPageContent('home').catch(() => ({ data: null })),
     ]).then(([prodRes, faqRes, pageRes]) => {
@@ -57,14 +61,14 @@ export default function HomePage() {
 
   const faqSchema = faqs.length
     ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.answer },
-        })),
-      }
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    }
     : null;
 
   return (
@@ -242,13 +246,20 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid-4">
-            {products.map((product, idx) => (
-              <Reveal key={product.id || product.slug} delay={idx * 90}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
+          {productsError ? (
+            <div className="feature-card" style={{ textAlign: 'center' }}>
+              <h3>Unable to load product collection</h3>
+              <p style={{ marginTop: 8 }}>{productsError}</p>
+            </div>
+          ) : (
+            <div className="grid-4">
+              {products.map((product, idx) => (
+                <Reveal key={product.id || product.slug} delay={idx * 90}>
+                  <ProductCard product={product} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
