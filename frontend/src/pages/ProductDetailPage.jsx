@@ -17,7 +17,7 @@ export default function ProductDetailPage() {
     api
       .getProductBySlug(slug)
       .then((res) => setProduct(res.data))
-      .catch(() => setError('Product not found.'))
+      .catch((err) => setError(err.message || 'Product not found.'))
       .finally(() => setLoading(false));
   }, [slug]);
 

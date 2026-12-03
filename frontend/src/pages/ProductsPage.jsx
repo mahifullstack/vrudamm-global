@@ -11,16 +11,20 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     api
       .getCategories()
       .then((res) => setCategories(res.data || []))
-      .catch(() => {});
+      .catch((err) => {
+        console.error('Failed to load categories:', err);
+      });
   }, []);
 
   useEffect(() => {
     setLoading(true);
+    setError('');
     const params = {};
     if (selectedCategory) params.category = selectedCategory;
     if (search.trim()) params.search = search.trim();
@@ -28,7 +32,10 @@ export default function ProductsPage() {
     api
       .getProducts(params)
       .then((res) => setProducts(res.data || []))
-      .catch(() => setProducts([]))
+      .catch((err) => {
+        setError(err.message || 'Unable to load products from the server.');
+        setProducts([]);
+      })
       .finally(() => setLoading(false));
   }, [selectedCategory, search]);
 
@@ -116,6 +123,11 @@ export default function ProductsPage() {
 
           {loading ? (
             <p>Loading product catalog...</p>
+          ) : error ? (
+            <div className="feature-card" style={{ textAlign: 'center' }}>
+              <h3>Unable to load products</h3>
+              <p style={{ marginTop: 8 }}>{error}</p>
+            </div>
           ) : products.length === 0 ? (
             <div className="feature-card" style={{ textAlign: 'center' }}>
               <h3>No matching products found</h3>

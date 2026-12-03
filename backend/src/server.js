@@ -13,6 +13,7 @@ import adminRoutes from './routes/adminRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT || 5000);
 const DEFAULT_FRONTEND_URL = 'https://vrudamm-global.vercel.app';
 const SITE_URL = (
@@ -32,9 +33,12 @@ const allowedOrigins = new Set(
     .filter(Boolean)
 );
 
+const VERCEL_PREVIEW_ORIGIN_REGEX = /^https:\/\/vrudamm-global(-[a-z0-9-]+)?\.vercel\.app$/i;
+
 app.use(
   helmet({
     contentSecurityPolicy: false,
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
 app.use(
@@ -42,12 +46,13 @@ app.use(
     origin(origin, callback) {
       if (!origin) return callback(null, true);
       const normalized = origin.replace(/\/+$/, '');
-      if (allowedOrigins.has(normalized)) {
+      if (allowedOrigins.has(normalized) || VERCEL_PREVIEW_ORIGIN_REGEX.test(normalized)) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked for origin: ${origin}`));
     },
     credentials: true,
+    optionsSuccessStatus: 204,
   })
 );
 app.use(express.json({ limit: '2mb' }));
@@ -76,14 +81,19 @@ app.use(async (req, res, next) => {
   }
 });
 
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({
+function buildHealthPayload() {
+  return {
     status: 'ok',
+    message: 'Vrudamm Global backend API is running.',
     brand: 'Vrudamm Global',
     dbMode: getDbMode(),
     timestamp: new Date().toISOString(),
-  });
+  };
+}
+
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json(buildHealthPayload());
 });
 
 // Dynamic XML Sitemap
@@ -216,9 +226,10 @@ ${faqs.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n')}
 app.use('/api', publicRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Serve built frontend in production with dynamic meta-tag injection
+// Serve built frontend in production with dynamic meta-tag injection,
+// otherwise expose a root GET / health-check endpoint for standalone backend deployments.
 const frontendDist = path.resolve(__dirname, '../../frontend/dist');
-if (fs.existsSync(frontendDist)) {
+if (!process.env.VERCEL && fs.existsSync(frontendDist)) {
   app.use(express.static(frontendDist));
   app.get('*', async (req, res) => {
     try {
@@ -235,6 +246,10 @@ if (fs.existsSync(frontendDist)) {
     } catch {
       res.sendFile(path.join(frontendDist, 'index.html'));
     }
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.json(buildHealthPayload());
   });
 }
 

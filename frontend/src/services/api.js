@@ -1,4 +1,6 @@
-const RAW_API_URL = import.meta.env.VITE_API_URL || '';
+const RAW_API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://vrudamm-global-zkbq.vercel.app' : '');
 const API_BASE = `${RAW_API_URL.replace(/\/+$/, '')}/api`;
 
 async function request(path, options = {}) {
@@ -22,7 +24,11 @@ async function request(path, options = {}) {
     return res.text();
   }
 
-  const json = await res.json().catch(() => ({}));
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Unexpected API response (${res.status}) for ${path}`);
+  }
+
+  const json = await res.json();
   if (!res.ok) {
     throw new Error(json.error || `Request failed (${res.status})`);
   }
