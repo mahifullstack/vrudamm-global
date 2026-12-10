@@ -991,45 +991,71 @@
 
 /* ================= EDITORIAL FEATURE CARDS ================= */
 .feature-card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
+  border: 1px solid rgba(23, 61, 50, 0.1);
+  border-radius: 16px;
+  padding: 30px 28px;
+  box-shadow: 0 4px 20px rgba(23, 61, 50, 0.04);
   transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
 }
 
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  opacity: 0.35;
+  transition: opacity var(--transition-fast);
+}
+
 .feature-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-card);
+  transform: translateY(-6px);
+  border-color: rgba(197, 164, 109, 0.65);
+  box-shadow: 0 18px 36px rgba(23, 61, 50, 0.1);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
 }
 
 .feature-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(23, 61, 50, 0.07);
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(197, 164, 109, 0.12);
+  border: 1px solid rgba(197, 164, 109, 0.35);
   color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
-  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  margin-bottom: 20px;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .feature-card:hover .feature-card-icon {
   background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-accent);
-  transform: scale(1.06);
+  transform: scale(1.08);
+  box-shadow: 0 8px 18px rgba(23, 61, 50, 0.18);
 }
 
 .feature-card h3 {
-  font-size: 1.28rem;
+  font-size: 1.25rem;
+  color: var(--color-primary);
   margin-bottom: 10px;
 }
 
 .feature-card p {
   font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
 }
 
 /* ================= PROCESSING TIMELINE ================= */
@@ -1760,20 +1786,20 @@
 .footer-social-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 6px;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.82rem;
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .footer-social-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
 }
 
