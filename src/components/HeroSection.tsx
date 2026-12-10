@@ -148,10 +148,7 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
             </div>
 
             <div className="hero-poster-progress" aria-hidden="true">
-              <div
-                key={`${activeIndex}-${isPaused ? 'paused' : 'play'}`}
-                className={`hero-poster-progress-bar ${isPaused ? 'is-paused' : ''}`}
-              />
+              <div key={activeIndex} className="hero-poster-progress-bar" />
             </div>
           </div>
 
