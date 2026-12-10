@@ -142,8 +142,8 @@ export const BASE_PRODUCTS = [
       'Crisp, uniform ivory-white dehydrated onion flakes delivering authentic aroma, clean rehydration, and consistent culinary performance for industrial food processing.',
     description:
       'Vrudamm Global supplies export-grade Dehydrated White Onion Flakes processed from carefully selected fresh white onions. Through controlled washing, precision slicing, and regulated hot-air dehydration, the flakes preserve natural pungency, clean visual appearance, and reliable rehydration characteristics suitable for commercial food formulations worldwide.',
-    image: '/images/onion-flakes.jpg',
-    gallery: ['/images/onion-flakes.jpg', '/images/hero-spices.jpg'],
+    image: '/images/white-onion-chopped.jpg',
+    gallery: ['/images/white-onion-chopped.jpg', '/images/hero-spices.jpg'],
     applications: [
       'Dry soup mixes, broths, and bouillons',
       'Ready-to-eat meals and dehydrated meal kits',
@@ -286,8 +286,8 @@ export const BASE_PRODUCTS = [
       'Aromatic golden-ivory dehydrated garlic flakes crafted from selected cloves for robust flavor release in soups, pickles, and culinary mixes.',
     description:
       'Vrudamm Global Dehydrated Garlic Flakes are produced from mature, sound garlic cloves that undergo meticulous peeling, optical sorting, slicing, and controlled dehydration. The resulting flakes retain garlic’s signature pungency and golden-ivory appearance while delivering extended shelf stability for global distribution.',
-    image: '/images/garlic-flakes.jpg',
-    gallery: ['/images/garlic-flakes.jpg', '/images/hero-spices.jpg'],
+    image: '/images/garlic-minced.jpg',
+    gallery: ['/images/garlic-minced.jpg', '/images/hero-spices.jpg'],
     applications: [
       'Gourmet spice grinders, rubs, and dry marinades',
       'Pickles, chutneys, and specialty condiments',
@@ -312,6 +312,142 @@ export const BASE_PRODUCTS = [
     seoTitle: 'Dehydrated Garlic Flakes Export | Vrudamm Global',
     seoDescription:
       'Premium B2B Dehydrated Garlic Flakes for food manufacturers and importers. Clean sorting, aroma retention, and export-oriented packaging by Vrudamm Global.',
+  },
+  {
+    name: 'Dehydrated White Onion Granules',
+    slug: 'dehydrated-white-onion-granules',
+    category: 'Dehydrated Onion',
+    categorySlug: 'dehydrated-onion',
+    shortDescription:
+      'Uniform, free-flowing dehydrated white onion granules (40–80 mesh) ideal for dry seasoning blends, snack coatings, and spice rubs.',
+    description:
+      'Vrudamm Global produces Dehydrated White Onion Granules by precision-milling crisp white onion flakes into uniform granular fractions. Engineered for dust-free blending and steady flavor dispersion, our granules are widely used by commercial seasoning houses, savory snack manufacturers, and foodservice blenders.',
+    image: '/images/white-onion-granules.jpg',
+    gallery: ['/images/white-onion-granules.jpg', '/images/onion-flakes.jpg'],
+    applications: [
+      'Dry seasoning blends and spice rubs',
+      'Savory snack coatings and extruded snacks',
+      'Burger patties, sausages, and meat seasonings',
+      'Instant soup and sauce dry mixes',
+    ],
+    specifications: [
+      { label: 'Botanical Source', value: 'Allium cepa (Selected White Onion)' },
+      { label: 'Mesh / Sizing', value: '40–80 Mesh (customizable per buyer spec)' },
+      { label: 'Appearance', value: 'Clean creamy-white free-flowing granules' },
+      { label: 'Moisture Target', value: 'Controlled low-moisture export standard' },
+      { label: 'Additives', value: '100% Pure White Onion — No anti-caking agents' },
+    ],
+    packagingInfo:
+      'Packed in 20 kg / 25 kg food-grade poly-lined multi-wall kraft bags or export cartons.',
+    storageInfo:
+      'Store in a cool, dry warehouse away from direct sunlight and ambient humidity.',
+    isFeatured: false,
+    isActive: true,
+    seoTitle: 'Dehydrated White Onion Granules Exporter | Vrudamm Global',
+    seoDescription:
+      'Bulk B2B Dehydrated White Onion Granules for seasoning blenders and snack manufacturers. Uniform mesh sizing and export-grade purity.',
+  },
+  {
+    name: 'Dehydrated White Onion Chopped',
+    slug: 'dehydrated-white-onion-chopped',
+    category: 'Dehydrated Onion',
+    categorySlug: 'dehydrated-onion',
+    shortDescription:
+      'Precision-cut 3–5 mm dehydrated white onion chopped pieces for fast rehydration in sauces, salsas, and ready-to-eat meals.',
+    description:
+      'Our Dehydrated White Onion Chopped grade bridges the gap between whole flakes and minced cuts, offering rapid, even rehydration and clean visual texture in commercial sauces, gravies, salsas, and dehydrated meal kits.',
+    image: '/images/white-onion-chopped.jpg',
+    gallery: ['/images/white-onion-chopped.jpg', '/images/hero-spices.jpg'],
+    applications: [
+      'Prepared sauces, salsas, and gravies',
+      'Ready-to-eat meals and retort pouches',
+      'Dry soup bases and instant noodle cups',
+      'Stuffings, casseroles, and bakery fillings',
+    ],
+    specifications: [
+      { label: 'Botanical Source', value: 'Allium cepa (Selected White Onion)' },
+      { label: 'Cut & Sizing', value: '3–5 mm Chopped (uniform dice)' },
+      { label: 'Appearance', value: 'Crisp ivory-white chopped pieces' },
+      { label: 'Moisture Target', value: 'Controlled low-moisture export standard' },
+      { label: 'Additives', value: '100% Pure White Onion — No preservatives' },
+    ],
+    packagingInfo:
+      'Supplied in moisture-barrier poly-lined kraft bags or corrugated cartons for sea and air freight.',
+    storageInfo:
+      'Keep sealed in a cool, dry, pest-free storage environment.',
+    isFeatured: false,
+    isActive: true,
+    seoTitle: 'Dehydrated White Onion Chopped Supplier | Vrudamm Global',
+    seoDescription:
+      'Export-grade Dehydrated White Onion Chopped for food processors and meal-kit brands. Consistent 3-5 mm cut and clean rehydration.',
+  },
+  {
+    name: 'Dehydrated Garlic Granules',
+    slug: 'dehydrated-garlic-granules',
+    category: 'Dehydrated Garlic',
+    categorySlug: 'dehydrated-garlic',
+    shortDescription:
+      'Aromatic, free-flowing dehydrated garlic granules (40–80 mesh) delivering balanced pungency for spice blends and dry rubs.',
+    description:
+      'Vrudamm Global Dehydrated Garlic Granules are milled from carefully sorted, dehydrated garlic cloves to achieve a uniform granular texture that resists clumping and disperses evenly in dry seasoning formulations, marinades, and snack coatings.',
+    image: '/images/garlic-granules.jpg',
+    gallery: ['/images/garlic-granules.jpg', '/images/garlic-flakes.jpg'],
+    applications: [
+      'BBQ rubs, dry marinades, and spice grinders',
+      'Savory snack seasonings and cracker toppings',
+      'Processed meats, sausages, and plant-based proteins',
+      'Dry sauce mixes and culinary bouillons',
+    ],
+    specifications: [
+      { label: 'Botanical Source', value: 'Allium sativum (Selected Garlic Cloves)' },
+      { label: 'Mesh / Sizing', value: '40–80 Mesh (customizable per buyer spec)' },
+      { label: 'Appearance', value: 'Golden-ivory free-flowing granules' },
+      { label: 'Aroma', value: 'Rich, characteristic pungent garlic profile' },
+      { label: 'Additives', value: '100% Pure Garlic — No preservatives' },
+    ],
+    packagingInfo:
+      'Packed in 20 kg / 25 kg food-grade inner poly liners inside multi-wall kraft bags or cartons.',
+    storageInfo:
+      'Maintain in a cool, dry environment away from heat and moisture.',
+    isFeatured: false,
+    isActive: true,
+    seoTitle: 'Dehydrated Garlic Granules Exporter | Vrudamm Global',
+    seoDescription:
+      'Bulk B2B Dehydrated Garlic Granules for seasoning companies and food manufacturers. Uniform mesh, strong aroma, and export-ready packaging.',
+  },
+  {
+    name: 'Dehydrated Garlic Minced',
+    slug: 'dehydrated-garlic-minced',
+    category: 'Dehydrated Garlic',
+    categorySlug: 'dehydrated-garlic',
+    shortDescription:
+      'Crisp, uniformly minced dehydrated garlic (8–16 / 16–26 mesh) for soups, pickles, dressings, and gourmet foodservice.',
+    description:
+      'Our Dehydrated Garlic Minced grade offers convenient, ready-to-use garlic texture without peeling or chopping labor. Processed under strict hygiene and optical sorting standards, it delivers reliable flavor release in sauces, dressings, pickles, and prepared meals.',
+    image: '/images/garlic-minced.jpg',
+    gallery: ['/images/garlic-minced.jpg', '/images/hero-spices.jpg'],
+    applications: [
+      'Salad dressings, dips, and specialty condiments',
+      'Pickles, chutneys, and marinated vegetables',
+      'Dehydrated soup mixes and pasta sauces',
+      'Foodservice kitchens and spice repacking',
+    ],
+    specifications: [
+      { label: 'Botanical Source', value: 'Allium sativum (Selected Garlic Cloves)' },
+      { label: 'Mesh / Sizing', value: '8–16 Mesh / 16–26 Mesh Minced' },
+      { label: 'Appearance', value: 'Clean golden-ivory minced pieces' },
+      { label: 'Moisture Control', value: 'Dehydrated for extended ambient shelf life' },
+      { label: 'Additives', value: '100% Pure Garlic — No artificial additives' },
+    ],
+    packagingInfo:
+      'Export-oriented inner poly-lined cartons or kraft sacks, palletized on request.',
+    storageInfo:
+      'Store in a cool, dry warehouse away from direct sunlight.',
+    isFeatured: false,
+    isActive: true,
+    seoTitle: 'Dehydrated Garlic Minced Supplier | Vrudamm Global',
+    seoDescription:
+      'Export-grade Dehydrated Garlic Minced for food manufacturers, condiment makers, and importers. Clean sorting and consistent mesh.',
   },
 ];
 

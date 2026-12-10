@@ -2158,15 +2158,37 @@ export default function AdminDashboardPage() {
 
                       {activeTab === 'products' && (
                         <td>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                             <button
                               type="button"
                               onClick={() => handleQuickProductToggle(item, 'isActive')}
                               className={`badge ${
                                 item.isActive !== false ? 'badge-active' : 'badge-inactive'
                               }`}
-                              style={{ border: 'none', cursor: 'pointer' }}
+                              style={{
+                                border: '1px solid currentColor',
+                                borderColor: item.isActive !== false ? 'rgba(22, 101, 52, 0.22)' : 'rgba(107, 114, 128, 0.22)',
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 6,
+                                width: 'fit-content',
+                                whiteSpace: 'nowrap',
+                                padding: '5px 10px',
+                                borderRadius: 999,
+                                fontSize: '0.75rem',
+                                fontWeight: 600,
+                              }}
                             >
+                              <span
+                                style={{
+                                  width: 6,
+                                  height: 6,
+                                  borderRadius: '50%',
+                                  backgroundColor: 'currentColor',
+                                  flexShrink: 0,
+                                }}
+                              />
                               {item.isActive !== false ? 'Active' : 'Hidden'}
                             </button>
                             <button
@@ -2175,8 +2197,30 @@ export default function AdminDashboardPage() {
                               className={`badge ${
                                 item.isFeatured ? 'badge-featured' : 'badge-inactive'
                               }`}
-                              style={{ border: 'none', cursor: 'pointer' }}
+                              style={{
+                                border: '1px solid currentColor',
+                                borderColor: item.isFeatured ? 'rgba(180, 83, 9, 0.25)' : 'rgba(107, 114, 128, 0.22)',
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 6,
+                                width: 'fit-content',
+                                whiteSpace: 'nowrap',
+                                padding: '5px 10px',
+                                borderRadius: 999,
+                                fontSize: '0.75rem',
+                                fontWeight: 600,
+                              }}
                             >
+                              <span
+                                style={{
+                                  width: 6,
+                                  height: 6,
+                                  borderRadius: '50%',
+                                  backgroundColor: 'currentColor',
+                                  flexShrink: 0,
+                                }}
+                              />
                               {item.isFeatured ? 'Home Featured' : 'Not Featured'}
                             </button>
                           </div>
