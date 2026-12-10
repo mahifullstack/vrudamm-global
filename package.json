@@ -2,12 +2,34 @@
   "name": "vrudamm-global",
   "version": "1.0.0",
   "private": true,
-  "description": "Vrudamm Global - Premium B2B Dehydrated Food Export Website",
+  "description": "Vrudamm Global - Premium B2B Dehydrated Food Export Website (Next.js App Router + TypeScript)",
   "scripts": {
-    "install:all": "npm --prefix backend install && npm --prefix frontend install",
-    "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "build": "npm --prefix frontend run build",
-    "start": "npm --prefix backend start"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6",
+    "lucide-react": "^0.474.0",
+    "mongoose": "^8.9.5",
+    "next": "^14.2.21",
+    "nodemailer": "^6.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.21",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
   }
 }

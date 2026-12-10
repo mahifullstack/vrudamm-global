@@ -1,6 +1,9 @@
 node_modules/
+.next/
+out/
 dist/
 .env
-backend/.env
-backend/data/*.json
+.env*.local
+data/*.json
+*.tsbuildinfo
 *.log
