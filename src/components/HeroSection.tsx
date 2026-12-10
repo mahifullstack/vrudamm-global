@@ -49,15 +49,13 @@ interface HeroSectionProps {
 
 export default function HeroSection({ heroHeading, heroSubheading }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, []);
 
   const goTo = (index: number) => {
     setActiveIndex((index + HERO_SLIDES.length) % HERO_SLIDES.length);
@@ -66,11 +64,7 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
   const current = HERO_SLIDES[activeIndex];
 
   return (
-    <section
-      className="hero"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <section className="hero">
       {/* Synchronized Moving Background Wallpapers */}
       <div className="hero-bg-stack" aria-hidden="true">
         {HERO_SLIDES.map((slide, idx) => (
