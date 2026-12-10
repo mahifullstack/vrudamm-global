@@ -33,7 +33,6 @@ const COLLECTIONS = {
 
 export type CollectionName = keyof typeof COLLECTIONS;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type RecordDoc = Record<string, any> & { id: string; _id?: string };
 
 function ensureStoreFile() {

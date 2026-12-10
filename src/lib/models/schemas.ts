@@ -161,7 +161,6 @@ const adminUserSchema = new Schema(
   { timestamps: true }
 );
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function getOrCreateModel(name: string, schema: Schema): Model<any> {
   return mongoose.models[name] || mongoose.model(name, schema);
 }
