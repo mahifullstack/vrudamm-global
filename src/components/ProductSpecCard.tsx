@@ -66,27 +66,7 @@ export default function ProductSpecCard({
               <span className="pro-detail-badge">{spec.badge}</span>
             </div>
 
-            <div className="pro-spec-section-title">Available Forms &amp; Packing</div>
-            <div className="pro-detail-forms">
-              {spec.forms.map((row) => {
-                const isHighlighted =
-                  Boolean(activeForm) && row.form.toLowerCase() === activeForm?.toLowerCase();
-                return (
-                  <div
-                    key={row.form}
-                    className={`pro-detail-form-row${isHighlighted ? ' is-active' : ''}`}
-                  >
-                    <span className="pro-detail-form-name">{row.form}</span>
-                    <span className="pro-detail-form-size">{row.size}</span>
-                    <span className="pro-detail-form-pack">
-                      {row.packing.replace(/^Packing:\s*/i, 'Pack: ')}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="pro-spec-section-title" style={{ marginTop: 18 }}>
+            <div className="pro-spec-section-title">
               Technical Specifications
             </div>
             <dl className="pro-detail-specs-grid">

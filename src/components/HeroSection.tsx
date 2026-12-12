@@ -31,7 +31,7 @@ const HERO_SLIDES: HeroSlide[] = [
     href: '/products/dehydrated-white-onion-flakes',
   },
   {
-    image: '/images/garlic-powder.jpg',
+    image: '/images/hero-garlic-export.jpg',
     alt: 'Fine milled dehydrated garlic powder with fresh garlic bulb for industrial seasoning',
     tag: 'Garlic Grades',
     title: 'Dehydrated Garlic Powder',
@@ -78,11 +78,57 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
       </div>
       <div className="hero-overlay" />
 
-      <div className="container hero-grid">
-        <div className="hero-content">
-          <span className="eyebrow hero-stagger-1">Vrudamm Global · Dehydrated Food Exports</span>
-          <h1 className="hero-stagger-2">{heroHeading}</h1>
-          <p className="hero-stagger-3">{heroSubheading}</p>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div
+          className="hero-content"
+          style={{
+            maxWidth: 680,
+            textAlign: 'left',
+          }}
+        >
+          <span
+            className="eyebrow hero-stagger-1"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '6px 14px',
+              borderRadius: 999,
+              background: 'rgba(15, 38, 30, 0.72)',
+              backdropFilter: 'blur(8px)',
+              border: '1px solid rgba(197, 164, 109, 0.55)',
+              color: '#F0D79E',
+              fontSize: '0.72rem',
+              letterSpacing: '0.14em',
+              marginBottom: 18,
+            }}
+          >
+            Vrudamm Global · Dehydrated Food Exports
+          </span>
+          <h1
+            className="hero-stagger-2"
+            style={{
+              fontSize: 'clamp(2.35rem, 4.2vw, 3.5rem)',
+              lineHeight: 1.1,
+              letterSpacing: '-0.02em',
+              textShadow: '0 4px 24px rgba(0, 0, 0, 0.35)',
+              marginBottom: 18,
+            }}
+          >
+            {heroHeading}
+          </h1>
+          <p
+            className="hero-stagger-3"
+            style={{
+              fontSize: '1.05rem',
+              lineHeight: 1.65,
+              color: 'rgba(255, 255, 255, 0.88)',
+              maxWidth: 540,
+              textShadow: '0 2px 12px rgba(0, 0, 0, 0.25)',
+            }}
+          >
+            {heroSubheading}
+          </p>
           <div className="hero-ctas hero-stagger-4">
             <Link href="/products" className="btn btn-gold">
               Explore Our Products <ArrowRight size={17} />
@@ -91,49 +137,16 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
               Request a Quote
             </Link>
           </div>
-        </div>
 
-        {/* Moving / Rotating Product Poster Showcase */}
-        <div className="hero-showcase hero-stagger-3">
-          <div className="hero-showcase-frame">
-            <div className="hero-poster-stage">
-              {HERO_SLIDES.map((slide, idx) => (
-                <div
-                  key={slide.image}
-                  className={`hero-poster-slide ${idx === activeIndex ? 'is-active' : ''}`}
-                  aria-hidden={idx !== activeIndex}
-                >
-                  <img src={slide.image} alt={slide.alt} />
-                </div>
-              ))}
-              <div className="hero-poster-vignette" aria-hidden="true" />
-            </div>
-
-            <div className="hero-poster-topbar">
-              <span className="hero-poster-tag">
-                0{activeIndex + 1} / 0{HERO_SLIDES.length} · {current.tag}
-              </span>
-              <div className="hero-poster-nav">
-                <button
-                  type="button"
-                  className="hero-poster-btn"
-                  aria-label="Previous product poster"
-                  onClick={() => goTo(activeIndex - 1)}
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  type="button"
-                  className="hero-poster-btn"
-                  aria-label="Next product poster"
-                  onClick={() => goTo(activeIndex + 1)}
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-            </div>
-
-            <div className="hero-poster-dots" role="tablist" aria-label="Product posters">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 14,
+              marginTop: 28,
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }} role="tablist" aria-label="Hero slides">
               {HERO_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.title}
@@ -146,16 +159,25 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
                 />
               ))}
             </div>
-
-            <div className="hero-poster-progress" aria-hidden="true">
-              <div key={activeIndex} className="hero-poster-progress-bar" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <button
+                type="button"
+                className="hero-poster-btn"
+                aria-label="Previous slide"
+                onClick={() => goTo(activeIndex - 1)}
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <button
+                type="button"
+                className="hero-poster-btn"
+                aria-label="Next slide"
+                onClick={() => goTo(activeIndex + 1)}
+              >
+                <ChevronRight size={15} />
+              </button>
             </div>
           </div>
-
-          <Link href={current.href} className="hero-floating-badge">
-            <strong key={`title-${activeIndex}`}>{current.title}</strong>
-            <span key={`sub-${activeIndex}`}>{current.subtitle}</span>
-          </Link>
         </div>
       </div>
 
