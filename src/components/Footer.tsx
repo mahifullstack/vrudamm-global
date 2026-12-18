@@ -151,10 +151,6 @@ export default function Footer({ products, settings }: FooterProps) {
                 <MapPin size={15} color="#C5A46D" />
                 <span>{location}</span>
               </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Globe size={15} color="#C5A46D" />
-                <Link href="/admin">Admin Portal</Link>
-              </li>
             </ul>
           </div>
         </div>

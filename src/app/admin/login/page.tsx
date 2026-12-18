@@ -185,9 +185,6 @@ export default function AdminLoginPage() {
           >
             <ArrowLeft size={14} /> Return to Website
           </Link>
-          <span>
-            Demo: <code>VrudammAdmin@2026</code>
-          </span>
         </div>
       </div>
     </div>
