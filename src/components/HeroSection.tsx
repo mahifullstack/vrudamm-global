@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLanguage } from '@/components/LanguageProvider';
 
 interface HeroSlide {
   image: string;
@@ -49,6 +50,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({ heroHeading, heroSubheading }: HeroSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { lang, t } = useLanguage();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -103,7 +105,7 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
               marginBottom: 18,
             }}
           >
-            Vrudamm Global · Dehydrated Food Exports
+            {t('hero.eyebrow')}
           </span>
           <h1
             className="hero-stagger-2"
@@ -115,7 +117,7 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
               marginBottom: 18,
             }}
           >
-            {heroHeading}
+            {lang === 'en' ? heroHeading : t('hero.heading')}
           </h1>
           <p
             className="hero-stagger-3"
@@ -127,14 +129,14 @@ export default function HeroSection({ heroHeading, heroSubheading }: HeroSection
               textShadow: '0 2px 12px rgba(0, 0, 0, 0.25)',
             }}
           >
-            {heroSubheading}
+            {lang === 'en' ? heroSubheading : t('hero.subheading')}
           </p>
           <div className="hero-ctas hero-stagger-4">
             <Link href="/products" className="btn btn-gold">
-              Explore Our Products <ArrowRight size={17} />
+              {t('hero.exploreProducts')} <ArrowRight size={17} />
             </Link>
             <Link href="/contact" className="btn btn-outline-light">
-              Request a Quote
+              {t('hero.requestQuote')}
             </Link>
           </div>
 

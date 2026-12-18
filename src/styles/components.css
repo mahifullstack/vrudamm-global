@@ -25,7 +25,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
+  max-width: 1380px;
 }
 
 .brand-logo {
@@ -35,7 +36,7 @@
 }
 
 .brand-logo-wrap {
-  height: 58px;
+  height: 70px;
   padding: 2px 0;
   border-radius: 0;
   background-color: transparent;
@@ -62,7 +63,7 @@
 .brand-logo-img {
   height: 100%;
   width: auto;
-  max-width: 170px;
+  max-width: 210px;
   object-fit: contain;
 }
 
@@ -89,7 +90,7 @@
 
 .nav-link {
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.9);
@@ -1526,11 +1527,14 @@
 }
 
 .lab-photo-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(23, 61, 50, 0.1);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: var(--shadow-subtle);
+  box-shadow: 0 4px 20px rgba(23, 61, 50, 0.05);
   transition: transform var(--transition-smooth), border-color var(--transition-fast), box-shadow var(--transition-smooth);
 }
 
@@ -2301,4 +2305,24 @@
   background-color: var(--color-bg);
   color: var(--color-primary);
   font-weight: 600;
+}
+
+/* ================= HIDE GOOGLE TRANSLATE CHROME ================= */
+body {
+  top: 0 !important;
+}
+
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+
+.goog-text-highlight,
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }

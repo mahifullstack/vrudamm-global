@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ChatbotWidget from '@/components/ChatbotWidget';
 import ScrollProgress from '@/components/ScrollProgress';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import { ensureInitialized } from '@/lib/init';
 import { Repositories } from '@/lib/models/repository';
 
@@ -21,12 +22,12 @@ export default async function PublicLayout({ children }: { children: ReactNode }
   const settings = settingsPage?.sections || {};
 
   return (
-    <>
+    <LanguageProvider>
       <ScrollProgress />
       <Navbar />
       <main>{children}</main>
       <Footer products={footerProducts} settings={settings} />
       <ChatbotWidget />
-    </>
+    </LanguageProvider>
   );
 }

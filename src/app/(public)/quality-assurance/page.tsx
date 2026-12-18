@@ -128,48 +128,16 @@ export default async function QualityAssurancePage() {
             </div>
           </Reveal>
 
-          <div className="quality-coa-grid">
-            <Reveal variant="slide-left">
-              <div className="coa-showcase-card">
-                <div className="coa-frame">
-                  <img
-                    src={coaImage}
-                    alt="Vrudamm Global Certificate of Analysis (COA) specimen report"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="coa-footer">
-                  <div>
-                    <h3 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <FileCheck2 size={19} color="#173D32" />
-                      Specimen Certificate of Analysis
-                    </h3>
-                    <p>Lot-level physical, chemical &amp; microbiological verification report.</p>
-                  </div>
-                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                    <a
-                      href={coaImage}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-outline"
-                      style={{ padding: '9px 16px', fontSize: '0.84rem' }}
-                    >
-                      View Full COA <ExternalLink size={14} />
-                    </a>
-                    <Link
-                      href="/contact"
-                      className="btn btn-primary"
-                      style={{ padding: '9px 16px', fontSize: '0.84rem' }}
-                    >
-                      Request Batch COA
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal variant="slide-right" delay={100}>
-              <div className="lab-testing-stack">
+          <div>
+            <Reveal variant="slide-up">
+              <div
+                className="lab-testing-stack"
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                  gap: 24,
+                }}
+              >
                 {labTests.map((lab, idx) => (
                   <article className="lab-photo-card" key={`${lab.title}-${idx}`}>
                     <div className="lab-photo-media">
@@ -183,26 +151,50 @@ export default async function QualityAssurancePage() {
                   </article>
                 ))}
 
-                <div className="feature-card" style={{ padding: 22 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-                    <FlaskConical size={20} color="#173D32" />
-                    <h3 style={{ margin: 0, fontSize: '1.18rem' }}>Included in Every Export Lot</h3>
-                  </div>
-                  <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {[
-                      'Lot-wise Certificate of Analysis (COA) aligned to buyer specs',
-                      'Pre-shipment sample retention for full batch traceability',
-                      'Moisture-barrier seal verification prior to container loading',
-                    ].map((pt) => (
-                      <li
-                        key={pt}
-                        style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: '0.9rem' }}
-                      >
-                        <CheckCircle2 size={16} color="#657C50" style={{ flexShrink: 0, marginTop: 3 }} />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
+              </div>
+
+              <div
+                style={{
+                  marginTop: 28,
+                  padding: '24px 28px',
+                  borderRadius: 16,
+                  background: '#173D32',
+                  border: '1px solid rgba(197, 164, 109, 0.35)',
+                  color: '#FFFFFF',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
+                  <FlaskConical size={20} color="#C5A46D" />
+                  <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#F0D79E' }}>
+                    Included in Every Export Lot
+                  </h3>
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: 16,
+                  }}
+                >
+                  {[
+                    'Lot-wise Certificate of Analysis (COA) aligned to buyer specs',
+                    'Pre-shipment sample retention for full batch traceability',
+                    'Moisture-barrier seal verification prior to container loading',
+                  ].map((pt) => (
+                    <div
+                      key={pt}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: 10,
+                        fontSize: '0.9rem',
+                        color: 'rgba(255, 255, 255, 0.88)',
+                      }}
+                    >
+                      <CheckCircle2 size={17} color="#C5A46D" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <span>{pt}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </Reveal>

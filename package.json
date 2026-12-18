@@ -4,7 +4,7 @@
   "private": true,
   "description": "Vrudamm Global - Premium B2B Dehydrated Food Export Website (Next.js App Router + TypeScript)",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node --max-old-space-size=4096 ./node_modules/next/dist/bin/next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

@@ -1,15 +1,30 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Check, ChevronDown, Globe, Menu, X } from 'lucide-react';
+import { useLanguage } from '@/components/LanguageProvider';
+import { LANGUAGES } from '@/lib/i18n/translations';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const isHome = pathname === '/';
+  const { lang, setLang, t } = useLanguage();
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -23,15 +38,15 @@ export default function Navbar() {
   }, [pathname]);
 
   const navItems = [
-    { label: 'Home', to: '/' },
-    { label: 'About Us', to: '/about' },
-    { label: 'Products', to: '/products' },
-    { label: 'Quality', to: '/quality-assurance' },
-    { label: 'Process', to: '/our-process' },
-    { label: 'Global Presence', to: '/global-presence' },
-    { label: 'Insights', to: '/insights' },
-    { label: 'FAQ', to: '/faq' },
-    { label: 'Contact', to: '/contact' },
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.products'), to: '/products' },
+    { label: t('nav.quality'), to: '/quality-assurance' },
+    { label: t('nav.process'), to: '/our-process' },
+    { label: t('nav.global'), to: '/global-presence' },
+    { label: t('nav.insights'), to: '/insights' },
+    { label: t('nav.faq'), to: '/faq' },
+    { label: t('nav.contact'), to: '/contact' },
   ];
 
   const isActive = (to: string) =>
@@ -67,8 +82,112 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <Link href="/contact" className="btn btn-gold">
-            Request a Quote
+          <div ref={langRef} className="notranslate" style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setLangOpen((prev) => !prev)}
+              aria-label="Select Language"
+              aria-expanded={langOpen}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '7px 11px',
+                borderRadius: 8,
+                border: '1px solid rgba(197, 164, 109, 0.45)',
+                background: isHome && !scrolled ? 'rgba(15, 38, 30, 0.62)' : 'rgba(23, 61, 50, 0.06)',
+                color: isHome && !scrolled ? '#FFFFFF' : 'var(--color-primary)',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <Globe size={15} style={{ color: '#C5A46D', flexShrink: 0 }} />
+              <span>{lang.toUpperCase()}</span>
+              <ChevronDown
+                size={13}
+                style={{
+                  opacity: 0.75,
+                  transform: langOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                }}
+              />
+            </button>
+
+            {langOpen && (
+              <div
+                role="menu"
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  right: 0,
+                  minWidth: 196,
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(23, 61, 50, 0.12)',
+                  borderRadius: 12,
+                  padding: 6,
+                  boxShadow: '0 16px 36px rgba(15, 43, 35, 0.18)',
+                  zIndex: 1300,
+                }}
+              >
+                {LANGUAGES.map((l) => {
+                  const active = l.code === lang;
+                  return (
+                    <button
+                      key={l.code}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setLang(l.code);
+                        setLangOpen(false);
+                      }}
+                      style={{
+                        width: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        padding: '8px 10px',
+                        borderRadius: 8,
+                        border: 'none',
+                        background: active ? 'rgba(23, 61, 50, 0.08)' : 'transparent',
+                        color: active ? '#173D32' : '#2C3E35',
+                        fontSize: '0.82rem',
+                        fontWeight: active ? 700 : 500,
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <span
+                          style={{
+                            fontSize: '0.7rem',
+                            fontWeight: 700,
+                            padding: '2px 6px',
+                            borderRadius: 5,
+                            background: active ? '#173D32' : 'rgba(23, 61, 50, 0.08)',
+                            color: active ? '#F0D79E' : '#173D32',
+                          }}
+                        >
+                          {l.short}
+                        </span>
+                        <span>{l.country}</span>
+                      </span>
+                      {active && <Check size={14} style={{ color: '#173D32', flexShrink: 0 }} />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <Link
+            href="/contact"
+            className="btn btn-gold"
+            style={{ whiteSpace: 'nowrap', padding: '10px 18px', fontSize: '0.86rem' }}
+          >
+            {t('nav.quote')}
           </Link>
           <button
             type="button"
