@@ -33,8 +33,14 @@ export default async function ContactPage({
     phone?: string;
     location?: string;
   };
-  const displayEmail = contactSettings.email || 'exports@vrudammglobal.com';
-  const displayPhone = contactSettings.phone || '+91 (Export Desk)';
+  const displayEmail =
+    !contactSettings.email || contactSettings.email === 'exports@vrudammglobal.com'
+      ? 'Info@vrundammglobal.com'
+      : contactSettings.email;
+  const displayPhone =
+    !contactSettings.phone || contactSettings.phone.includes('Demo') || contactSettings.phone.includes('Export Desk')
+      ? '+91 95373 05925'
+      : contactSettings.phone;
   const displayLocation = contactSettings.location || 'Gujarat Agricultural Corridor, India';
 
   return (

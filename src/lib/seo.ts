@@ -64,6 +64,6 @@ export function buildOrganizationJsonLd() {
     url: getSiteUrl(),
     description:
       'B2B food export company specializing in dehydrated onion flakes, dehydrated onion powder, dehydrated garlic flakes, and dehydrated garlic powder.',
-    email: 'exports@vrudammglobal.com',
+    email: 'Info@vrundammglobal.com',
   };
 }

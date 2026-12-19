@@ -551,10 +551,10 @@ export const CORE_PAGES = [
     heroHeading: 'Vrudamm Global Export Desk',
     heroSubheading: 'Naturally Sourced. Carefully Dehydrated. Globally Delivered.',
     sections: {
-      email: 'exports@vrudammglobal.com',
-      phone: '+91 (Export Desk — Demo)',
+      email: 'Info@vrundammglobal.com',
+      phone: '+91 95373 05925',
       location: 'Gujarat Agricultural Corridor, India',
-      whatsappUrl: 'https://wa.me/919876543210',
+      whatsappUrl: 'https://wa.me/919537305925',
       linkedinUrl: 'https://www.linkedin.com/company/vrudamm-global',
       instagramUrl: 'https://www.instagram.com/vrudammglobal',
       facebookUrl: 'https://www.facebook.com/vrudammglobal',

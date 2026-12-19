@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
           <p>
             We do not sell or rent buyer contact information to third parties. For updates or
             deletion requests regarding your submitted inquiry data, please write to
-            exports@vrudammglobal.com.
+            Info@vrundammglobal.com.
           </p>
         </div>
       </section>

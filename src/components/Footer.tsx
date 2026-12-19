@@ -38,8 +38,14 @@ export default function Footer({ products, settings }: FooterProps) {
   const productLinks =
     Array.isArray(products) && products.length > 0 ? products : DEFAULT_FOOTER_PRODUCTS;
 
-  const email = settings?.email || 'exports@vrudammglobal.com';
-  const phone = settings?.phone || '+91 (Export Desk — Demo)';
+  const email =
+    !settings?.email || settings.email === 'exports@vrudammglobal.com'
+      ? 'Info@vrundammglobal.com'
+      : settings.email;
+  const phone =
+    !settings?.phone || settings.phone.includes('Demo')
+      ? '+91 95373 05925'
+      : settings.phone;
   const location = settings?.location || 'Gujarat Agricultural Corridor, India';
   const linkedinUrl =
     settings?.linkedinUrl ||
@@ -144,8 +150,16 @@ export default function Footer({ products, settings }: FooterProps) {
                 <a href={`mailto:${email}`}>{email}</a>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Mail size={15} color="#C5A46D" />
+                <a href="mailto:Sales@vrundammglobal.com">Sales@vrundammglobal.com</a>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Mail size={15} color="#C5A46D" />
+                <a href="mailto:Export@vrundammglobal.com">Export@vrundammglobal.com</a>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Phone size={15} color="#C5A46D" />
-                <span>{phone}</span>
+                <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MapPin size={15} color="#C5A46D" />

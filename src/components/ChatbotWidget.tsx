@@ -173,7 +173,7 @@ export default function ChatbotWidget() {
       )}
 
       <a
-        href="https://wa.me/?text=Hello%20Vrudamm%20Global%2C%20I%20would%20like%20to%20inquire%20about%20your%20dehydrated%20products."
+        href="https://wa.me/919537305925?text=Hello%20Vrudamm%20Global%2C%20I%20would%20like%20to%20inquire%20about%20your%20dehydrated%20products."
         target="_blank"
         rel="noreferrer"
         className="whatsapp-fab"
