@@ -84,7 +84,6 @@ export async function sendInquiryNotification(inquiry: InquiryEmailPayload) {
       from: fromEmail,
       to: toEmail,
       replyTo: inquiry.businessEmail,
-      replyTo: inquiry.businessEmail,
       subject,
       text,
       html,
