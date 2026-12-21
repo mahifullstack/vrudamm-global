@@ -32,8 +32,8 @@ function createTransporter() {
 
 export async function sendInquiryNotification(inquiry: InquiryEmailPayload) {
   const transporter = createTransporter();
-  const toEmail = process.env.INQUIRY_TO_EMAIL || 'exports@vrudammglobal.com';
-  const fromEmail = process.env.INQUIRY_FROM_EMAIL || 'Vrudamm Global <noreply@vrudammglobal.com>';
+  const toEmail = process.env.INQUIRY_TO_EMAIL || 'Info@vrundammglobal.com';
+  const fromEmail = process.env.INQUIRY_FROM_EMAIL || 'Vrudamm Global <Info@vrundammglobal.com>';
 
   const subject = `[B2B Export Inquiry] ${inquiry.productInterestedIn} — ${inquiry.companyName} (${inquiry.country})`;
   const text = [
@@ -83,6 +83,7 @@ export async function sendInquiryNotification(inquiry: InquiryEmailPayload) {
     await transporter.sendMail({
       from: fromEmail,
       to: toEmail,
+      replyTo: inquiry.businessEmail,
       replyTo: inquiry.businessEmail,
       subject,
       text,
