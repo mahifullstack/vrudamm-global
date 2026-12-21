@@ -32,8 +32,8 @@ function createTransporter() {
 
 export async function sendInquiryNotification(inquiry: InquiryEmailPayload) {
   const transporter = createTransporter();
-  const toEmail = process.env.INQUIRY_TO_EMAIL || 'Info@vrundammglobal.com';
-  const fromEmail = process.env.INQUIRY_FROM_EMAIL || 'Vrudamm Global <Info@vrundammglobal.com>';
+  const toEmail = process.env.INQUIRY_TO_EMAIL || 'Sales@vrundammglobal.com';
+  const fromEmail = process.env.INQUIRY_FROM_EMAIL || 'Vrudamm Global <Sales@vrundammglobal.com>';
 
   const subject = `[B2B Export Inquiry] ${inquiry.productInterestedIn} — ${inquiry.companyName} (${inquiry.country})`;
   const text = [
