@@ -572,7 +572,7 @@ export async function seedIfEmpty({ force = false }: { force?: boolean } = {}) {
 
   // 1. Admin User
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@vrudammglobal.com').toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'VrudammAdmin@2026';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'vrundammglobal@123';
   const existingAdmin = await Repositories.admins.findOne({ email: adminEmail });
   if (!existingAdmin) {
     const passwordHash = await bcrypt.hash(adminPassword, 10);

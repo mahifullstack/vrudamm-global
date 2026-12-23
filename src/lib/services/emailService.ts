@@ -95,3 +95,47 @@ export async function sendInquiryNotification(inquiry: InquiryEmailPayload) {
     return { sent: false, mode: 'smtp-error', error: msg };
   }
 }
+
+export async function sendAdminOtpEmail(toEmail: string, otp: string) {
+  const transporter = createTransporter();
+  const fromEmail = process.env.INQUIRY_FROM_EMAIL || 'Vrudamm Global <Sales@vrundammglobal.com>';
+
+  const subject = 'Vrudamm CMS — Password Reset OTP';
+  const text = `Your Vrudamm CMS password reset OTP is: ${otp}\n\nThis OTP is valid for 10 minutes. If you did not request this, please ignore this email.`;
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; border: 1px solid #E2DCCB; border-radius: 8px; overflow: hidden;">
+      <div style="background: #1B3B2B; color: #F9F6F0; padding: 18px 24px;">
+        <h2 style="margin: 0; font-size: 18px;">Vrudamm Global — Admin Password Reset</h2>
+      </div>
+      <div style="padding: 24px; background: #FFFFFF; color: #1E2421;">
+        <p style="margin-top: 0;">Use the following 6-digit OTP to reset your Vrudamm CMS admin password:</p>
+        <div style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #1B3B2B; background: #F9F6F0; padding: 14px 20px; border-radius: 8px; text-align: center; margin: 18px 0;">
+          ${otp}
+        </div>
+        <p style="font-size: 13px; color: #525E58; margin-bottom: 0;">
+          This OTP is valid for 10 minutes. If you did not request a password reset, you can safely ignore this email.
+        </p>
+      </div>
+    </div>
+  `;
+
+  if (!transporter) {
+    console.info('[EmailService] SMTP not configured; OTP logged locally:', { to: toEmail, otp });
+    return { sent: false, mode: 'demo-log' };
+  }
+
+  try {
+    await transporter.sendMail({
+      from: fromEmail,
+      to: toEmail,
+      subject,
+      text,
+      html,
+    });
+    return { sent: true, mode: 'smtp' };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error('[EmailService] Failed to send OTP email:', msg);
+    return { sent: false, mode: 'smtp-error', error: msg };
+  }
+}
