@@ -8,6 +8,8 @@ export async function middleware(req: NextRequest) {
   if (
     pathname === '/api/admin/login' ||
     pathname === '/api/admin/logout' ||
+    pathname === '/api/admin/forgot-password' ||
+    pathname === '/api/admin/reset-password' ||
     pathname === '/admin/login'
   ) {
     return NextResponse.next();
