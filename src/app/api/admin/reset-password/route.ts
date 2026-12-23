@@ -5,7 +5,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ensureInitialized } from '@/lib/init';
 import { Repositories } from '@/lib/models/repository';
 import { handleRouteError, jsonError } from '@/lib/apiHandler';
-import { RESET_OTP_COOKIE } from '../forgot-password/route';
+
+const RESET_OTP_COOKIE = 'vrudamm_reset_otp';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

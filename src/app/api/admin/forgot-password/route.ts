@@ -9,7 +9,7 @@ import { handleRouteError, jsonError } from '@/lib/apiHandler';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export const RESET_OTP_COOKIE = 'vrudamm_reset_otp';
+const RESET_OTP_COOKIE = 'vrudamm_reset_otp';
 
 function getSecretKey(): Uint8Array {
   const secret = process.env.JWT_SECRET || 'vrudamm_demo_jwt_secret_change_in_prod';
