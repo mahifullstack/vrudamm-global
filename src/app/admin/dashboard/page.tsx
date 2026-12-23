@@ -457,10 +457,6 @@ export default function AdminDashboardPage() {
       <aside className={`admin-sidebar${mobileNavOpen ? ' is-open' : ''}`}>
         <div className="admin-brand-card">
           <img src="/images/vrundamm-logo-white.png" alt="Vrudamm Global" className="admin-brand-logo" />
-          <div>
-            <div className="admin-brand-title">Vrudamm Global</div>
-            <div className="admin-brand-sub">Admin CMS</div>
-          </div>
         </div>
 
         <nav className="admin-nav">
