@@ -69,11 +69,30 @@ export default function Footer({ products, settings }: FooterProps) {
         <div className="footer-grid">
           <div>
             <div className="brand-logo" style={{ marginBottom: 16 }}>
-              <div className="brand-logo-wrap footer-logo-wrap">
+              <div
+                className="brand-logo-wrap footer-logo-wrap"
+                style={{
+                  background: 'rgba(249, 246, 240, 0.94)',
+                  backdropFilter: 'blur(8px)',
+                  padding: '2px 6px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(197, 164, 109, 0.45)',
+                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.22)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  overflow: 'hidden',
+                }}
+              >
                 <img
-                  src="/images/vrundamm-logo-white.png"
+                  src="/images/vrundamm-logo.png?v=2"
                   alt="Vrudamm Global"
-                  className="brand-logo-img brand-logo-img--light"
+                  className="brand-logo-img brand-logo-img--dark"
+                  style={{
+                    height: '62px',
+                    width: 'auto',
+                    objectFit: 'contain',
+                    transform: 'scale(1.28)',
+                  }}
                 />
               </div>
             </div>

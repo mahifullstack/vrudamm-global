@@ -57,11 +57,40 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'scrolled' : ''} ${!isHome ? 'solid' : ''}`}>
       <div className="container navbar-inner">
         <Link href="/" className="brand-logo" aria-label="Vrudamm Global Home">
-          <div className="brand-logo-wrap">
+          <div
+            className="brand-logo-wrap"
+            style={
+              !scrolled && isHome
+                ? {
+                  background: 'rgba(249, 246, 240, 0.94)',
+                  backdropFilter: 'blur(8px)',
+                  padding: '2px 6px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(197, 164, 109, 0.45)',
+                  boxShadow: '0 4px 14px rgba(27, 59, 43, 0.18)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  overflow: 'hidden',
+                }
+                : {
+                  background: 'transparent',
+                  padding: '2px 6px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  overflow: 'hidden',
+                }
+            }
+          >
             <img
-              src={useWhiteLogo ? '/images/vrundamm-logo-white.png' : '/images/vrundamm-logo.png?v=2'}
+              src="/images/vrundamm-logo.png?v=2"
               alt="Vrudamm Global"
-              className={`brand-logo-img ${useWhiteLogo ? 'brand-logo-img--light' : 'brand-logo-img--dark'}`}
+              className="brand-logo-img brand-logo-img--dark"
+              style={{
+                height: '62px',
+                width: 'auto',
+                objectFit: 'contain',
+                transform: 'scale(1.28)',
+              }}
             />
           </div>
         </Link>
